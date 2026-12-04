@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伸展動作圖鑑</title>
+<meta name="description" content="83 個不重複的伸展動作：每個動作有起始與完成照片、中文步驟、建議秒數與提醒，可依部位、類型、姿勢、器材篩選。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="hero">
+  <nav class="wrap tabs" aria-label="資料庫"><a href="index.html">影片庫<small id="tab-v"></small></a><a href="moves.html" aria-current="page">動作圖鑑<small id="tab-m"></small></a></nav>
+  <div class="wrap hero-in">
+    <h1 class="title"><span>伸展</span><span>動作圖鑑</span></h1>
+    <div class="hero-main">
+      <p class="eyebrow"><i class="spark"></i>STRETCHING MOVE GUIDE</p>
+      <p class="lede">一個動作一張卡，沒有重複的。<br>每個動作都有起始與完成照片、步驟、建議秒數和提醒，挑好就能排成一套。</p>
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="搜尋：小腿、椅子、闊背肌、貓式…" autocomplete="off" aria-label="搜尋動作">
+        <button id="favOnly" class="toggle" type="button" aria-pressed="false">★ 只看收藏 <span id="favCount"></span></button>
+      </div>
+    </div>
+    <img class="art" src="hero.svg?v=1" alt="" width="640" height="720">
+  </div>
+  <div class="band">
+    <div class="wrap band-in">
+      <div class="stat"><b id="total">0</b><span>個動作</span></div>
+      <div class="stat"><b id="s-free">0</b><span>徒手可做</span></div>
+      <div class="stat"><b id="s-easy">0</b><span>入門</span></div>
+      <div class="stat"><b id="s-chair">0</b><span>坐椅子做</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="filters" aria-label="篩選">
+    <div class="frow"><span class="flabel">部位</span><div class="chips" id="f-parts"></div></div>
+    <div class="frow"><span class="flabel">類型</span><div class="chips" id="f-type"></div></div>
+    <div class="frow"><span class="flabel">姿勢</span><div class="chips" id="f-pose"></div></div>
+    <div class="frow"><span class="flabel">器材</span><div class="chips" id="f-gear"></div></div>
+    <div class="frow"><span class="flabel">難度</span><div class="chips" id="f-level"></div></div>
+  </section>
+
+  <div class="status">
+    <span id="count" aria-live="polite"></span>
+    <span class="status-actions">
+      <button id="clear" class="link" type="button" hidden>清除篩選</button>
+      <button id="copyFav" class="link" type="button" hidden>複製收藏的動作說明</button>
+    </span>
+  </div>
+
+  <div id="grid"></div>
+  <p id="empty" class="empty" hidden></p>
+
+  <footer class="foot">
+    <p><strong>使用前請留意：</strong>伸展到「有點緊、但不痛」就好，不要彈震、不要憋氣。有疼痛、術後、骨質疏鬆、關節置換或平衡不佳的人，請先由醫療專業人員評估；「雙人協助」的動作請由受過訓練的人操作。</p>
+    <p>照片來自公眾領域的 <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB</a>；中文名稱、步驟與提醒是依原始英文步驟整理改寫的，秒數與次數為一般性建議，不能取代個別的運動處方。</p>
+  </footer>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box move" id="m-box">
+    <button id="m-close" class="m-close" type="button" aria-label="關閉">×</button>
+    <div class="pics">
+      <figure><img id="m-img0" alt=""><figcaption>起始</figcaption></figure>
+      <figure><img id="m-img1" alt=""><figcaption>完成</figcaption></figure>
+    </div>
+    <div class="m-info">
+      <div class="m-tags" id="m-tags"></div>
+      <h2 id="m-title"></h2>
+      <p class="m-en" id="m-en"></p>
+      <ol class="m-steps" id="m-steps"></ol>
+      <dl class="m-facts">
+        <dt>做多久</dt><dd id="m-dose"></dd>
+        <dt>伸展到</dt><dd id="m-muscle"></dd>
+      </dl>
+      <p class="m-tip"><b>提醒　</b><span id="m-tip"></span></p>
+      <div class="m-actions">
+        <button id="m-fav" class="btn" type="button"></button>
+        <a id="m-video" class="btn primary"></a>
+        <button id="m-copy" class="btn" type="button">複製動作說明</button>
+      </div>
+      <div class="m-nav">
+        <button id="m-prev" class="btn" type="button">← 上一個</button>
+        <span id="m-pos"></span>
+        <button id="m-next" class="btn" type="button">下一個 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="data.js?v=1"></script>
+<script src="moves-data.js?v=1"></script>
+<script src="moves.js?v=1"></script>
+<script>document.getElementById('tab-v').textContent=(window.STRETCH_VIDEOS||[]).length;document.getElementById('tab-m').textContent=(window.STRETCH_MOVES||[]).length;</script>
+<script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="伸展資料庫" defer></script>
+<script>
+window.addEventListener('load',function(){
+  (function shrink(n){
+    var host=document.querySelector('[data-oth-report]');
+    if(!host||!host.shadowRoot){if(n<20)setTimeout(function(){shrink(n+1)},300);return}
+    var s=document.createElement('style');
+    s.textContent='.fab{left:14px!important;right:auto!important;bottom:14px!important;width:34px!important;height:34px!important;min-width:0!important;padding:0!important;gap:0!important;justify-content:center!important;border-radius:50%!important;overflow:hidden!important;font-size:0!important;white-space:nowrap!important;opacity:.75}.fab svg{width:16px!important;height:16px!important;flex:none;margin:0!important}@media (hover:hover){.fab:hover{width:auto!important;padding:0 14px!important;gap:6px!important;font-size:13px!important;border-radius:99px!important;opacity:1}}';
+    host.shadowRoot.appendChild(s);
+  })(0);
+});
+</script>
+</body>
+</html>
