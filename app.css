@@ -201,4 +201,4 @@ a{color:var(--blue-deep)}
   .title{font-size:clamp(32px,9vw,56px);max-width:none}
   .title span:last-child{margin-left:0}
 }
-@media (max-width:900px){.art{width:33%;max-width:200px;top:52px}}
+@media (max-width:900px){.art{width:33%;max-width:200px;top:8px}}
