@@ -202,3 +202,9 @@ a{color:var(--blue-deep)}
   .title span:last-child{margin-left:0}
 }
 @media (max-width:900px){.art{width:33%;max-width:200px;top:8px}}
+
+/* AI 示意圖的動作 */
+.badge.ai{top:auto;bottom:10px;background:var(--ink);color:#fff}
+.modal-box.ai .pics figure{aspect-ratio:3/4;background:#dcefdc}
+.m-src{margin:-6px 0 14px;font-size:12.5px;color:var(--muted)}
+@media(min-width:721px){.modal-box.ai .pics{max-width:560px;margin-inline:auto}}

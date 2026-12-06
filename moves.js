@@ -64,7 +64,8 @@
       '<button type="button" class="star" data-fav="' + esc(m.id) + '" aria-pressed="' + fav + '" aria-label="' +
         (fav ? '取消收藏' : '加入收藏') + '">' + (fav ? '★' : '☆') + '</button>' +
       '<button type="button" class="cardbtn" data-open="' + i + '" data-mid="' + esc(m.id) + '">' +
-        '<div class="thumb"><img loading="lazy" alt="" src="' + img(m, 1) + '">' +
+        '<div class="thumb"><img loading="lazy" alt="" src="' + img(m, m.art === 'ai' ? 2 : 1) + '">' +
+        (m.art === 'ai' ? '<span class="badge ai">示意圖</span>' : '') +
         '<span class="badge">' + esc(m.parts[0]) + '</span></div>' +
         '<div class="cbody"><h3 class="ctitle">' + esc(m.zh) + '</h3>' +
         '<div class="cen">' + esc(m.en) + '</div>' +
@@ -139,6 +140,8 @@
     if ($('modal').hidden) lastFocus = document.activeElement;
     current = i;
     $('m-img0').src = img(m, 0); $('m-img1').src = img(m, 1);
+    $('m-box').classList.toggle('ai', m.art === 'ai');
+    $('m-src').textContent = m.art === 'ai' ? '圖片：AI 生成的示意圖（ChatGPT），姿勢僅供參考，請以文字步驟為準。' : '照片：Free Exercise DB（公眾領域）。';
     $('m-img0').alt = m.zh + '：起始姿勢'; $('m-img1').alt = m.zh + '：完成姿勢';
     $('m-title').textContent = m.zh;
     $('m-en').textContent = m.en;

@@ -1,5 +1,5 @@
 // 由 build.py 產生，請勿手改
-window.STRETCH_UPDATED = "2026-12-05";
+window.STRETCH_UPDATED = "2026-12-07";
 window.STRETCH_VIDEOS = [
  {
   "id": "vdIugUHKGWg",

@@ -83,8 +83,29 @@ def build_videos():
         print("  略過", *s)
 
 
+def ai_images(mid):
+    """raw/gen/stretchai_<id>.png（左右兩格的 3:2 圖）→ -0 起始、-1 完成（各半張）、-2 整張（卡片縮圖）"""
+    outs = [os.path.join(HERE, "img", f"{mid}-{k}.jpg") for k in (0, 1, 2)]
+    if all(os.path.exists(o) for o in outs):
+        return
+    from PIL import Image
+    src = os.path.join(HERE, "raw", "gen", f"stretchai_{mid}.png")
+    if not os.path.exists(src):
+        sys.exit(f"缺 AI 示意圖原檔：{src}")
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    gap = round(w * 0.004)  # 中間的白色分隔線
+    parts = [im.crop((0, 0, w // 2 - gap, h)), im.crop((w // 2 + gap, 0, w, h)), im]
+    for part, out, width in zip(parts, outs, (480, 480, 640)):
+        part = part.resize((width, round(part.height * width / part.width)), Image.LANCZOS)
+        part.save(out, quality=82, optimize=True, progressive=True)
+
+
 def build_moves():
     moves = json.load(open(os.path.join(HERE, "moves.json"), encoding="utf8"))
+    # ai-moves.json：照片來源沒有的動作，圖是 AI 生成的示意圖（left/right/arrow 是生圖提示詞，不輸出）
+    for m in json.load(open(os.path.join(HERE, "ai-moves.json"), encoding="utf8")):
+        moves.append(dict({k: v for k, v in m.items() if k not in ("left", "right", "arrow")}, art="ai"))
     for key in ("id", "zh"):
         vals = [m[key] for m in moves]
         dup = {x for x in vals if vals.count(x) > 1}
@@ -96,6 +117,9 @@ def build_moves():
             sys.exit(f"{m['id']} 欄位有問題：{bad}")
     os.makedirs(os.path.join(HERE, "img"), exist_ok=True)
     for m in moves:
+        if m.get("art") == "ai":
+            ai_images(m["id"])
+            continue
         for k in (0, 1):
             out = os.path.join(HERE, "img", f"{m['id']}-{k}.jpg")
             if os.path.exists(out):
