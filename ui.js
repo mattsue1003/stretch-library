@@ -22,34 +22,16 @@
   function isOn(c) { return !!c && c.getAttribute('aria-pressed') === 'true'; }
 
   // ── 人形圖
-  function figure(back) {
-    function g(part, inner, dup) {
-      return '<g class="bp" data-part="' + part + '" role="button" aria-label="' + part + '" aria-pressed="false" tabindex="' +
-        (dup ? -1 : 0) + '">' + inner + '</g>';
-    }
-    var arms = '<path class="s" stroke-width="19" d="M47 122 L40 178 M38 192 L31 244"/><circle class="f" cx="29" cy="262" r="10"/>' +
-      '<path class="s" stroke-width="19" d="M153 122 L160 178 M162 192 L169 244"/><circle class="f" cx="171" cy="262" r="10"/>';
-    return '<svg viewBox="0 0 200 430" role="group" aria-label="' + (back ? '背面' : '正面') + '人形圖">' +
-      g('手臂手腕', arms, back) +
-      g('頸部', '<circle class="f" cx="100" cy="36" r="26"/><rect class="f" x="89" y="64" width="22" height="18" rx="8"/>', back) +
-      g('肩膀', '<ellipse class="f" cx="52" cy="100" rx="17" ry="16"/><ellipse class="f" cx="148" cy="100" rx="17" ry="16"/>', back) +
-      g(back ? '背部' : '胸部', '<rect class="f" x="71" y="86" width="58" height="68" rx="16"/>', false) +
-      g('腰部', '<rect class="f" x="75" y="158" width="50" height="40" rx="12"/>', back) +
-      g('髖部臀部', '<rect class="f" x="68" y="202" width="64" height="42" rx="18"/>', back) +
-      g('大腿', '<path class="s" stroke-width="27" d="M84 256 L80 316 M116 256 L120 316"/>', back) +
-      g('小腿足部', '<path class="s" stroke-width="20" d="M79 338 L77 394 M121 338 L123 394"/>' +
-        '<ellipse class="f" cx="71" cy="415" rx="15" ry="8"/><ellipse class="f" cx="129" cy="415" rx="15" ry="8"/>', back) +
-      (back ? '<path class="bm-deco" stroke-dasharray="1 8" d="M100 96 V146"/>'
-        : '<circle class="bm-deco dot" cx="91" cy="33" r="2.6"/><circle class="bm-deco dot" cx="109" cy="33" r="2.6"/><path class="bm-deco" d="M92 44 q8 6 16 0"/>') +
-      '</svg>';
-  }
+  // 部位圖卡牆：每個部位一張色塊照片（ChatGPT 生成），點了就篩選
+  var TILES = [['全身', 'whole'], ['頸部', 'neck'], ['肩膀', 'shoulder'], ['胸部', 'chest'], ['背部', 'back'],
+    ['腰部', 'waist'], ['手臂手腕', 'arm'], ['髖部臀部', 'hip'], ['大腿', 'thigh'], ['小腿足部', 'calf']];
   var bm = $('bodymap');
-  var HINT = '點身體部位，直接篩選';
+  var HINT = '點圖片，直接篩選部位';
   if (bm) {
-    bm.innerHTML = '<div class="bm-figs"><figure>' + figure(false) + '<figcaption>正面</figcaption></figure>' +
-      '<figure>' + figure(true) + '<figcaption>背面</figcaption></figure></div>' +
-      '<p class="bm-cap" id="bm-cap" aria-live="polite"></p>' +
-      '<button type="button" class="pick" data-facet="parts" data-val="全身">全身一起伸展</button>';
+    bm.innerHTML = '<div class="tiles">' + TILES.map(function (t) {
+      return '<button type="button" class="bp tile" data-part="' + t[0] + '" aria-pressed="false">' +
+        '<img src="img/part-' + t[1] + '.jpg" alt="" width="520" height="520"><span class="tl">' + t[0] + '</span></button>';
+    }).join('') + '</div><p class="bm-cap" id="bm-cap" aria-live="polite"></p>';
     var hover = function (e) {
       var g = e.target.closest && e.target.closest('.bp');
       if (!g) return;
@@ -64,7 +46,7 @@
     bm.addEventListener('click', function (e) { var g = e.target.closest('.bp'); if (g) act(g); });
     bm.addEventListener('keydown', function (e) {
       var g = e.target.closest('.bp');
-      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); act(g); }
+      if (g && g.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); act(g); }
     });
   }
   function caption() {
@@ -123,6 +105,7 @@
       p.disabled = !c;
       p.style.opacity = c ? '' : '.4';
     });
+    if (bm) bm.classList.toggle('has-sel', !!frows.querySelector('.chip[data-facet="parts"][aria-pressed="true"]'));
     $('active').innerHTML = [].map.call(on, function (c) {
       var v = c.dataset.val.replace(/[&<>"]/g, '');
       return '<button type="button" class="apill" data-facet="' + c.dataset.facet + '" data-val="' + v + '" aria-label="移除 ' + v + '">' + v + '<span aria-hidden="true">×</span></button>';

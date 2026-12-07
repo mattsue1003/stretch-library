@@ -66,7 +66,7 @@
       '<button type="button" class="cardbtn" data-open="' + i + '" data-mid="' + esc(m.id) + '">' +
         '<div class="thumb"><img loading="lazy" alt="" src="' + img(m, m.art === 'ai' ? 2 : 1) + '">' +
         (m.art === 'ai' ? '<span class="badge ai">示意圖</span>' : '') +
-        '<span class="badge">' + esc(m.parts[0]) + '</span></div>' +
+        '<span class="badge" data-p="' + esc(m.parts[0]) + '">' + esc(m.parts[0]) + '</span></div>' +
         '<div class="cbody"><h3 class="ctitle">' + esc(m.zh) + '</h3>' +
         '<div class="cen">' + esc(m.en) + '</div>' +
         '<div class="cdose">' + esc(m.dose) + '</div>' +
@@ -87,7 +87,7 @@
       FACETS[0].order.forEach(function (p) {
         var g = shown.filter(function (m) { return m.parts[0] === p; });
         if (!g.length) return;
-        html += '<h2 class="sec">' + esc(p) + '<small>' + g.length + '</small></h2><div class="grid moves">' +
+        html += '<h2 class="sec" data-p="' + esc(p) + '">' + esc(p) + '<small>' + g.length + '</small></h2><div class="grid moves">' +
           g.map(function (m) { return cardHtml(m, idx++); }).join('') + '</div>';
         ordered = ordered.concat(g);
       });

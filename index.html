@@ -3,25 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b1f3b">
+<meta name="theme-color" content="#ffffff">
 <title>伸展影片資料庫</title>
 <meta name="description" content="把 YouTube 上國內外的伸展影片依部位、情境、對象、片長整理好，可搜尋、篩選、收藏；另有 109 個不重複動作的圖文圖鑑。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body data-u="支" data-unit="支影片">
-<header class="hero">
+<div class="nav">
   <div class="wrap top">
-    <span class="brand">伸展資料庫</span>
+    <span class="brand"><i>伸</i><i>展</i><i>資</i><i>料</i><i>庫</i></span>
     <nav class="tabs" aria-label="資料庫"><a href="index.html" aria-current="page">影片庫<small id="tab-v"></small></a><a href="moves.html">動作圖鑑<small id="tab-m"></small></a></nav>
   </div>
+</div>
+<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-main">
       <p class="eyebrow">STRETCHING VIDEO LIBRARY</p>
       <h1 class="title"><b>伸展</b>影片資料庫</h1>
-      <p class="lede">想伸展哪裡，點人形圖上的身體部位就找到。國內外的伸展長片與短影音，依部位、情境、對象分好類。</p>
+      <p class="lede">想伸展哪裡，點部位圖卡就找到。國內外的伸展長片與短影音，依部位、情境、對象分好類。</p>
       <div class="picks"><span>常用</span><button type="button" class="pick" data-facet="scene" data-val="辦公室久坐">辦公室久坐</button><button type="button" class="pick" data-facet="scene" data-val="睡前放鬆">睡前放鬆</button><button type="button" class="pick" data-facet="scene" data-val="晨間喚醒">晨間喚醒</button><button type="button" class="pick" data-facet="scene" data-val="痠痛舒緩">痠痛舒緩</button><button type="button" class="pick" data-facet="aud" data-val="銀髮">銀髮</button></div>
       <div class="stats"><div class="stat"><b id="total">0</b><span>支影片</span></div><div class="stat"><b id="s-long">0</b><span>長影片</span></div><div class="stat"><b id="s-short">0</b><span>短影音</span></div><div class="stat"><b id="s-lang">0</b><span>種語言</span></div></div>
     </div>
@@ -70,9 +72,12 @@
     <div id="grid"></div>
     <p id="empty" class="empty" hidden></p>
 
+  <section class="cta"><div><h2>想看分解步驟？</h2><p>109 個不重複的伸展動作，每個都有起始與完成的圖、步驟和提醒。</p></div><a href="moves.html">打開圖鑑<span aria-hidden="true">→</span></a></section>
+
   <footer class="foot">
     <p><strong>使用前請留意：</strong>分類與一句話說明是依影片標題與公開說明整理的，實際動作、強度請先自行看過再帶。有疼痛、術後、骨質疏鬆或平衡不佳的人，請先由醫療專業人員評估。</p>
     <p>收錄時參考觀看數與按讚數挑選；數字為整理當下的紀錄，之後會變動。影片皆嵌自 YouTube，版權屬原頻道所有；影片若被下架或關閉嵌入，請點「在 YouTube 開啟」。資料更新：<span id="updated"></span></p>
+    <p>首頁的十張部位圖卡是用 ChatGPT 生成的 AI 圖片，畫面中的人物並非真人，姿勢僅作示意。</p>
   </footer>
   </div>
 </main>
@@ -102,10 +107,10 @@
 </div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="data.js?v=3"></script>
-<script src="moves-data.js?v=3"></script>
-<script src="app.js?v=3"></script>
-<script src="ui.js?v=3"></script>
+<script src="data.js?v=6"></script>
+<script src="moves-data.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="ui.js?v=6"></script>
 <script>document.getElementById('tab-v').textContent=(window.STRETCH_VIDEOS||[]).length;document.getElementById('tab-m').textContent=(window.STRETCH_MOVES||[]).length;</script>
 <script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="伸展資料庫" defer></script>
 <script>

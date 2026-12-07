@@ -114,7 +114,7 @@
         (fav ? '取消收藏' : '加入收藏') + '">' + (fav ? '★' : '☆') + '</button>' +
       '<button type="button" class="cardbtn" data-open="' + i + '" data-vid="' + v.id + '">' +
         '<div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + v.id + '/' + img + '.jpg" data-id="' + v.id + '">' +
-        '<span class="badge">' + esc(v.parts[0]) + '</span>' +
+        '<span class="badge" data-p="' + esc(v.parts[0]) + '">' + esc(v.parts[0]) + '</span>' +
         (v.seconds ? '<span class="dur">' + fmtDur(v.seconds) + '</span>' : '') + '</div>' +
         '<div class="cbody"><h3 class="ctitle">' + esc(v.clean) + '</h3>' +
         '<div class="cmeta">' + esc(v.channel) + '</div>' +

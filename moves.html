@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b1f3b">
+<meta name="theme-color" content="#ffffff">
 <title>伸展動作圖鑑</title>
 <meta name="description" content="109 個不重複的伸展動作：每個動作有起始與完成的照片或示意圖、中文步驟、建議秒數與提醒，可依部位、類型、姿勢、器材篩選。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body data-u="個" data-unit="個動作">
-<header class="hero">
+<div class="nav">
   <div class="wrap top">
-    <span class="brand">伸展資料庫</span>
+    <span class="brand"><i>伸</i><i>展</i><i>資</i><i>料</i><i>庫</i></span>
     <nav class="tabs" aria-label="資料庫"><a href="index.html">影片庫<small id="tab-v"></small></a><a href="moves.html" aria-current="page">動作圖鑑<small id="tab-m"></small></a></nav>
   </div>
+</div>
+<header class="hero">
   <div class="wrap hero-in">
     <div class="hero-main">
       <p class="eyebrow">STRETCHING MOVE GUIDE</p>
@@ -63,11 +65,14 @@
     <div id="grid"></div>
     <p id="empty" class="empty" hidden></p>
 
+  <section class="cta"><div><h2>想跟著影片一起做？</h2><p>國內外的伸展長片與短影音，依部位、情境、對象分好類。</p></div><a href="index.html">看伸展影片<span aria-hidden="true">→</span></a></section>
+
   <footer class="foot">
     <p><strong>使用前請留意：</strong>伸展到「有點緊、但不痛」就好，不要彈震、不要憋氣。有疼痛、術後、骨質疏鬆、關節置換或平衡不佳的人，請先由醫療專業人員評估；「雙人協助」的動作請由受過訓練的人操作。</p>
     <p><strong>圖片來源：</strong>真人照片（83 個動作）取自 <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB</a>，該專案以 Unlicense 宣告釋出為公眾領域，其上游資料為 <a href="https://github.com/wrkout/exercises.json" target="_blank" rel="noopener">wrkout/exercises.json</a>。卡片上標有「示意圖」的插畫（26 個動作）是用 ChatGPT 生成的 AI 圖，用來補上照片來源沒有的頸部、坐椅、手腕等動作，姿勢僅供參考，請以文字步驟為準。</p>
     <p><strong>文字來源：</strong>照片動作的中文名稱、步驟與提醒，是依原始英文步驟整理改寫；示意圖動作的文字為本站自行撰寫。秒數與次數為一般性建議，不能取代個別的運動處方。</p>
     <p>如果你是某張圖片的權利人，認為這裡的使用不妥，請用左下角的回報按鈕告訴我們，會盡快下架或更換。</p>
+    <p>首頁的十張部位圖卡是用 ChatGPT 生成的 AI 圖片，畫面中的人物並非真人，姿勢僅作示意。</p>
   </footer>
   </div>
 </main>
@@ -106,10 +111,10 @@
 </div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="data.js?v=3"></script>
-<script src="moves-data.js?v=3"></script>
-<script src="moves.js?v=3"></script>
-<script src="ui.js?v=3"></script>
+<script src="data.js?v=6"></script>
+<script src="moves-data.js?v=6"></script>
+<script src="moves.js?v=6"></script>
+<script src="ui.js?v=6"></script>
 <script>document.getElementById('tab-v').textContent=(window.STRETCH_VIDEOS||[]).length;document.getElementById('tab-m').textContent=(window.STRETCH_MOVES||[]).length;</script>
 <script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="伸展資料庫" defer></script>
 <script>
