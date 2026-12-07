@@ -199,7 +199,7 @@
     state[f][val] = !state[f][val];
     render();
     var again = document.querySelector('.chip[data-facet="' + f + '"][data-val="' + val + '"]');
-    if (again) again.focus();
+    if (again && e.isTrusted) again.focus();
   });
   $('grid').addEventListener('click', function (e) {
     var s = e.target.closest('[data-fav]');

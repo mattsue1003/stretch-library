@@ -3,57 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b1f3b">
 <title>伸展動作圖鑑</title>
 <meta name="description" content="109 個不重複的伸展動作：每個動作有起始與完成的照片或示意圖、中文步驟、建議秒數與提醒，可依部位、類型、姿勢、器材篩選。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
-<body>
+<body data-u="個" data-unit="個動作">
 <header class="hero">
-  <nav class="wrap tabs" aria-label="資料庫"><a href="index.html">影片庫<small id="tab-v"></small></a><a href="moves.html" aria-current="page">動作圖鑑<small id="tab-m"></small></a></nav>
-  <div class="wrap hero-in">
-    <h1 class="title"><span>伸展</span><span>動作圖鑑</span></h1>
-    <div class="hero-main">
-      <p class="eyebrow"><i class="spark"></i>STRETCHING MOVE GUIDE</p>
-      <p class="lede">一個動作一張卡，沒有重複的。<br>每個動作都有起始與完成的圖、步驟、建議秒數和提醒，挑好就能排成一套。</p>
-      <div class="searchbar">
-        <input id="q" type="search" placeholder="搜尋：小腿、椅子、闊背肌、貓式…" autocomplete="off" aria-label="搜尋動作">
-        <button id="favOnly" class="toggle" type="button" aria-pressed="false">★ 只看收藏 <span id="favCount"></span></button>
-      </div>
-    </div>
-    <img class="art" src="hero.svg?v=2" alt="" width="640" height="720">
+  <div class="wrap top">
+    <span class="brand">伸展資料庫</span>
+    <nav class="tabs" aria-label="資料庫"><a href="index.html">影片庫<small id="tab-v"></small></a><a href="moves.html" aria-current="page">動作圖鑑<small id="tab-m"></small></a></nav>
   </div>
-  <div class="band">
-    <div class="wrap band-in">
-      <div class="stat"><b id="total">0</b><span>個動作</span></div>
-      <div class="stat"><b id="s-free">0</b><span>徒手可做</span></div>
-      <div class="stat"><b id="s-easy">0</b><span>入門</span></div>
-      <div class="stat"><b id="s-chair">0</b><span>坐椅子做</span></div>
+  <div class="wrap hero-in">
+    <div class="hero-main">
+      <p class="eyebrow">STRETCHING MOVE GUIDE</p>
+      <h1 class="title"><b>伸展</b>動作圖鑑</h1>
+      <p class="lede">一個動作一張卡，沒有重複的。每個動作都有起始與完成的圖、步驟、建議秒數和提醒，挑好就能排成一套。</p>
+      <div class="picks"><span>常用</span><button type="button" class="pick" data-facet="pose" data-val="坐椅子">坐椅子</button><button type="button" class="pick" data-facet="pose" data-val="站姿">站姿</button><button type="button" class="pick" data-facet="gear" data-val="牆面">牆面</button><button type="button" class="pick" data-facet="gear" data-val="毛巾或彈力帶">毛巾或彈力帶</button><button type="button" class="pick" data-facet="level" data-val="入門">入門</button></div>
+      <div class="stats"><div class="stat"><b id="total">0</b><span>個動作</span></div><div class="stat"><b id="s-free">0</b><span>徒手可做</span></div><div class="stat"><b id="s-easy">0</b><span>入門</span></div><div class="stat"><b id="s-chair">0</b><span>坐椅子做</span></div></div>
     </div>
+    <div class="bodymap" id="bodymap" aria-label="用身體部位篩選"></div>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="filters" aria-label="篩選">
-    <div class="frow"><span class="flabel">部位</span><div class="chips" id="f-parts"></div></div>
-    <div class="frow"><span class="flabel">類型</span><div class="chips" id="f-type"></div></div>
-    <div class="frow"><span class="flabel">姿勢</span><div class="chips" id="f-pose"></div></div>
-    <div class="frow"><span class="flabel">器材</span><div class="chips" id="f-gear"></div></div>
-    <div class="frow"><span class="flabel">難度</span><div class="chips" id="f-level"></div></div>
-  </section>
-
-  <div class="status">
-    <span id="count" aria-live="polite"></span>
-    <span class="status-actions">
-      <button id="clear" class="link" type="button" hidden>清除篩選</button>
-      <button id="copyFav" class="link" type="button" hidden>複製收藏的動作說明</button>
-    </span>
+<div class="bar">
+  <div class="wrap bar-in">
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜尋：小腿、椅子、闊背肌、貓式…" autocomplete="off" aria-label="搜尋動作"></label>
+    <button id="favOnly" class="toggle" type="button" aria-pressed="false" title="只看收藏"><i>★</i><span class="lbl">收藏</span><span id="favCount"></span></button>
+    <button id="filterBtn" class="fbtn" type="button">篩選<b id="filterN"></b></button>
   </div>
+</div>
 
-  <div id="grid"></div>
-  <p id="empty" class="empty" hidden></p>
+<main class="wrap layout">
+  <aside class="filters" aria-label="篩選">
+    <div class="sheet-head"><span>篩選</span><button id="sheetClose" type="button" aria-label="關閉篩選">×</button></div>
+    <div class="frows">
+      <div class="frow"><span class="flabel">部位</span><div class="chips" id="f-parts"></div></div>
+      <div class="frow"><span class="flabel">類型</span><div class="chips" id="f-type"></div></div>
+      <div class="frow"><span class="flabel">姿勢</span><div class="chips" id="f-pose"></div></div>
+      <div class="frow"><span class="flabel">器材</span><div class="chips" id="f-gear"></div></div>
+      <div class="frow"><span class="flabel">難度</span><div class="chips" id="f-level"></div></div>
+    </div>
+    <div class="sheet-foot"><button id="sheetClear" class="btn" type="button">全部重設</button><button id="sheetDone" class="btn primary" type="button">看結果</button></div>
+  </aside>
+  <div class="content">
+    <div class="status">
+      <span id="count" aria-live="polite"></span>
+      <span class="status-actions">
+        <button id="clear" class="link" type="button" hidden>清除篩選</button>
+        <button id="copyFav" class="link" type="button" hidden>複製收藏的動作說明</button>
+      </span>
+    </div>
+    <div class="active" id="active"></div>
+
+    <div id="grid"></div>
+    <p id="empty" class="empty" hidden></p>
 
   <footer class="foot">
     <p><strong>使用前請留意：</strong>伸展到「有點緊、但不痛」就好，不要彈震、不要憋氣。有疼痛、術後、骨質疏鬆、關節置換或平衡不佳的人，請先由醫療專業人員評估；「雙人協助」的動作請由受過訓練的人操作。</p>
@@ -61,7 +69,9 @@
     <p><strong>文字來源：</strong>照片動作的中文名稱、步驟與提醒，是依原始英文步驟整理改寫；示意圖動作的文字為本站自行撰寫。秒數與次數為一般性建議，不能取代個別的運動處方。</p>
     <p>如果你是某張圖片的權利人，認為這裡的使用不妥，請用左下角的回報按鈕告訴我們，會盡快下架或更換。</p>
   </footer>
+  </div>
 </main>
+<div class="scrim" id="scrim"></div>
 
 <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
   <div class="modal-box move" id="m-box">
@@ -96,9 +106,10 @@
 </div>
 <div id="toast" class="toast" hidden></div>
 
-<script src="data.js?v=2"></script>
-<script src="moves-data.js?v=2"></script>
-<script src="moves.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="moves-data.js?v=3"></script>
+<script src="moves.js?v=3"></script>
+<script src="ui.js?v=3"></script>
 <script>document.getElementById('tab-v').textContent=(window.STRETCH_VIDEOS||[]).length;document.getElementById('tab-m').textContent=(window.STRETCH_MOVES||[]).length;</script>
 <script src="https://mattsue1003.github.io/oth-report-button/report.js" data-site="伸展資料庫" defer></script>
 <script>

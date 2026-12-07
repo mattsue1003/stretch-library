@@ -2172,30 +2172,6 @@ window.STRETCH_VIDEOS = [
   "note": "四個提升胸椎活動度的伸展"
  },
  {
-  "id": "FmHONhGTSbs",
-  "vthumb": false,
-  "title": "全齡運動推廣｜椅子伸展操｜長者 柔軟度 坐姿運動",
-  "channel": "Suport肌齊力",
-  "channelUrl": "https://www.youtube.com/@suport3849",
-  "short": false,
-  "lang": "zh",
-  "seconds": 1576,
-  "views": 7722,
-  "likes": 68,
-  "parts": [
-   "全身"
-  ],
-  "scene": "日常保養",
-  "aud": [
-   "銀髮"
-  ],
-  "tags": [
-   "椅子",
-   "跟著做"
-  ],
-  "note": "坐姿進行的長者椅子伸展操"
- },
- {
   "id": "lxuTCHJSers",
   "vthumb": false,
   "title": "Full Body Stretch - 10 Minute Workout",
